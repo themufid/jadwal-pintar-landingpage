@@ -13,9 +13,8 @@ export function Footer() {
             Dibuat oleh {siteConfig.developer}, {siteConfig.company}.
           </p>
           <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
-            <a className="hover:text-kuning" href={siteConfig.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
             <a className="hover:text-kuning" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a className="hover:text-kuning" href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="hover:text-kuning" href={siteConfig.website} target="_blank" rel="noopener noreferrer">Website</a>
           </p>
         </div>
         {siteConfig.footerLinks.map((g) => (

@@ -17,8 +17,7 @@ export const siteConfig = {
   phoneDisplay: '+62 821 4423 7914',
   hours: 'Senin sampai Jumat, 09.00–18.00 WIB',
   address: 'Jalan Trisnomaju III, Negerikaton, Pesawaran, Lampung, Indonesia',
-  instagram: 'https://instagram.com/hinaitech',
-  github: 'https://github.com/HINAI-tech',
+  website: 'https://hinaitech.com',
 
   navigation: [
     { label: 'Fitur', href: '/fitur' },
