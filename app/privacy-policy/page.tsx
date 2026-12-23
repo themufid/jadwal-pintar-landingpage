@@ -1,79 +1,77 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
 
-import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
+import { ContactInline } from '@/components/contact-inline'
+import { LegalPage } from '@/components/page-header'
+import { legalUpdated, siteConfig } from '@/config/site'
 
-export default function PrivacyPolicyPage() {
+export const metadata: Metadata = { title: 'Kebijakan privasi', description: 'Data apa yang disimpan, dikirim, dan dibagikan oleh aplikasi Jadwal Pintarku.' }
+
+export default function PrivacyPage() {
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-16 max-w-4xl">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Privacy Policy</h1>
-          <p className="text-muted-foreground mb-12">Last updated: July 2026</p>
+    <LegalPage title="Kebijakan privasi" updated={legalUpdated}>
+      <h2>Ringkasan</h2>
+      <ul>
+        <li>Data yang kamu isi di aplikasi disimpan di HP kamu.</li>
+        <li>Data baru dikirim ke cloud bila kamu login dan memakai cadangan cloud.</li>
+        <li>Aplikasi menampilkan iklan Google AdMob. Google menerima data tertentu dari perangkat untuk menampilkan iklan.</li>
+        <li>Kami tidak menjual isi jadwal, tugas, nilai, atau catatan kamu.</li>
+      </ul>
+      <p>Kebijakan ini berlaku untuk aplikasi Android Jadwal Pintarku (com.hin.schedule) dan situs {siteConfig.baseUrl.replace('https://', '')}, yang dikelola oleh {siteConfig.developer}, {siteConfig.company} (“kami”).</p>
 
-          <div className="space-y-8 text-foreground">
-            <section>
-              <h2 className="text-2xl font-bold mb-4 text-primary">1. Introduction</h2>
-              <p className="mb-4">
-                Jadwal Pintarku (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;, or the &quot;Company&quot;) operates the Jadwal Pintarku mobile application (the &quot;App&quot;). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our service and the choices you have associated with that data.
-              </p>
-            </section>
+      <h2>1. Data yang disimpan di perangkat</h2>
+      <p>Jadwal, tugas, to-do, target, ujian, nilai, presensi, catatan skripsi, materi, foto, piket, catatan ibadah, poin, profil, dan pengaturan disimpan di penyimpanan aplikasi pada HP kamu. Kami tidak dapat melihat data ini.</p>
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4 text-primary">2. Information Collection and Use</h2>
-              <p className="mb-4">We collect several different types of information for various purposes to provide and improve our Service to you.</p>
-              
-              <h3 className="text-xl font-semibold mb-2 text-accent">2.1 Types of Data Collected:</h3>
-              <ul className="list-disc pl-6 mb-4 space-y-2">
-                <li>Personal Information: Name, email address, phone number, postal address, profile information</li>
-                <li>Usage Data: Information about how you use the App (features accessed, time spent, interactions)</li>
-                <li>Device Information: Device type, operating system version, unique device identifiers, device settings</li>
-                <li>Location Data: Approximate location based on IP address (with your consent)</li>
-                <li>Calendar Data: Your schedule, events, and calendar preferences (only with explicit permission)</li>
-              </ul>
-            </section>
+      <h2>2. Data bila kamu login</h2>
+      <p>Login bersifat opsional. Bila kamu login, layanan Google Firebase memproses:</p>
+      <ul>
+        <li>alamat email dan ID pengguna, serta nama dan foto akun bila tersedia;</li>
+        <li>salinan data aplikasi pada bagian 1 saat fitur cadangan cloud dipakai. Foto tidak ikut dikirim.</li>
+      </ul>
+      <p>Data ini dipakai untuk menyediakan akun dan cadangan kamu.</p>
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4 text-primary">3. Use of Data</h2>
-              <p className="mb-4">Jadwal Pintarku uses the collected data for various purposes:</p>
-              <ul className="list-disc pl-6 mb-4 space-y-2">
-                <li>To provide and maintain our Service</li>
-                <li>To notify you about changes to our Service</li>
-                <li>To allow you to participate in interactive features of our App</li>
-                <li>To provide customer support</li>
-                <li>To gather analysis or valuable information so we can improve our Service</li>
-                <li>To monitor the usage of our Service</li>
-                <li>To detect, prevent, and address technical and security issues</li>
-              </ul>
-            </section>
+      <h2>3. Iklan</h2>
+      <p>Aplikasi menggunakan Google AdMob. Google dapat mengumpulkan dan memakai ID iklan, alamat IP (yang dapat menunjukkan perkiraan lokasi), informasi perangkat, interaksi dengan iklan, dan data diagnostik untuk menayangkan iklan, mengukurnya, dan mencegah penyalahgunaan. Lihat <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">cara Google memakai data dari aplikasi mitranya</a>.</p>
+      <p>Kamu dapat menghapus atau mengatur ulang ID iklan di pengaturan Android. Di wilayah yang mewajibkannya, aplikasi meminta persetujuan terkait iklan.</p>
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4 text-primary">4. Security of Data</h2>
-              <p className="mb-4">
-                The security of your data is important to us but remember that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.
-              </p>
-            </section>
+      <h2>4. Izin aplikasi</h2>
+      <ul>
+        <li><strong>Notifikasi</strong>, untuk pengingat jadwal, tugas, ujian, dan timer.</li>
+        <li><strong>Internet</strong>, untuk iklan, login, cadangan cloud, dan pembaruan aplikasi.</li>
+      </ul>
+      <p>Aplikasi hanya membaca foto atau file yang kamu pilih sendiri. Aplikasi tidak meminta izin lokasi, kontak, kamera, atau mikrofon.</p>
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4 text-primary">5. Changes to This Privacy Policy</h2>
-              <p className="mb-4">
-                We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date at the top of this Privacy Policy.
-              </p>
-            </section>
+      <h2>5. Pembaruan aplikasi</h2>
+      <p>Aplikasi dapat memeriksa dan mengunduh pembaruan melalui layanan Expo. Layanan ini menerima informasi teknis seperti alamat IP, versi aplikasi, dan jenis sistem operasi.</p>
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4 text-primary">6. Contact Us</h2>
-              <p className="mb-4">If you have any questions about this Privacy Policy, please contact us at:</p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Email: jadwal.hinaitech.com</li>
-                <li>Support: https://jadwal.hinaitech.com/contact</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+      <h2>6. Situs web</h2>
+      <p>Situs ini memakai Vercel Web Analytics untuk menghitung kunjungan secara gabungan, tanpa cookie. Lihat <Link href="/cookie-policy">kebijakan cookie</Link>.</p>
+
+      <h2>7. Berbagi data</h2>
+      <p>Data dibagikan kepada penyedia layanan yang disebut di atas (Google, Expo, dan Vercel) sesuai fungsinya, atau bila diwajibkan oleh hukum. Penyedia tersebut dapat memproses data di luar Indonesia.</p>
+
+      <h2>8. Penyimpanan dan penghapusan</h2>
+      <p>Data di perangkat tersimpan sampai kamu menghapusnya atau menghapus aplikasi. Akun dan cadangan cloud tersimpan sampai kamu meminta penghapusan. Caranya ada di halaman <Link href="/data-deletion">hapus akun dan data</Link>.</p>
+
+      <h2>9. Hak kamu</h2>
+      <p>Kamu dapat meminta akses, perbaikan, salinan, atau penghapusan data pribadi, serta menarik persetujuan, dengan menghubungi kami.</p>
+
+      <h2>10. Anak-anak</h2>
+      <p>Anak di bawah umur sebaiknya memakai aplikasi dengan pendampingan orang tua atau wali. Bila anak Anda membuat akun tanpa izin, hubungi kami untuk menghapusnya.</p>
+
+      <h2>11. Keamanan</h2>
+      <p>Tidak ada penyimpanan atau pengiriman data yang sepenuhnya aman. Jaga kunci layar HP dan simpan file backup di tempat yang aman.</p>
+
+      <h2>12. Perubahan</h2>
+      <p>Perubahan kebijakan ditampilkan di halaman ini beserta tanggal pembaruannya.</p>
+
+      <h2>13. Kontak</h2>
+      <p>{siteConfig.company}, {siteConfig.address}. <ContactInline />.</p>
+
+      <div lang="en">
+        <h2>English summary</h2>
+        <p>Your schedules, tasks, grades, photos and other entries are stored on your device. If you choose to sign in, Google Firebase processes your email, account ID and a copy of your app data (without photos) to provide backup. The app shows Google AdMob ads, which may use the advertising ID, IP address, device information and ad interactions. The app checks for updates through Expo. To request access or deletion, contact us: <ContactInline />.</p>
+      </div>
+    </LegalPage>
   )
 }

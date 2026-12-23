@@ -1,29 +1,21 @@
-import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
-import { HeroSection } from '@/components/sections/hero'
-import { AboutSection } from '@/components/sections/about'
-import { FeaturesSection } from '@/components/sections/features'
-import { WhyChooseSection } from '@/components/sections/why-choose'
-import { HowItWorksSection } from '@/components/sections/how-it-works'
-import { TestimonialsSection } from '@/components/sections/testimonials'
-import { FAQSection } from '@/components/sections/faq'
+import { DaySection } from '@/components/sections/day'
 import { DownloadSection } from '@/components/sections/download'
+import { FAQSection } from '@/components/sections/faq'
+import { FeaturesSection } from '@/components/sections/features'
+import { GallerySection } from '@/components/sections/gallery'
+import { HeroSection } from '@/components/sections/hero'
+import { StepsSection } from '@/components/sections/steps'
 
 export default function Page() {
   return (
     <>
-      <Navbar />
-      <main className="flex flex-col">
-        <HeroSection />
-        <AboutSection />
-        <FeaturesSection />
-        <WhyChooseSection />
-        <HowItWorksSection />
-        <TestimonialsSection />
-        <FAQSection />
-        <DownloadSection />
-      </main>
-      <Footer />
+      <HeroSection />
+      <DaySection />
+      <FeaturesSection />
+      <GallerySection />
+      <StepsSection />
+      <FAQSection />
+      <DownloadSection />
     </>
   )
 }

@@ -1,449 +1,186 @@
-import {
-  Feature,
-  Screenshot,
-  Testimonial,
-  FAQItem,
-  ChangelogEntry,
-  Persona,
-  TimelineStep,
-} from "@/types";
+/** Semua gambar di sini adalah tangkapan layar aplikasi versi 1.1.0 dengan data contoh. */
 
-export const personas: Persona[] = [
-  {
-    id: "student",
-    name: "Pelajar",
-    icon: "BookOpen",
-    description: "Kelola jadwal sekolah, les, dan kegiatan ekstrakurikuler",
-    benefit: "Jangan pernah lupa tugas atau jadwal pelajaran lagi",
-  },
-  {
-    id: "university",
-    name: "Mahasiswa",
-    icon: "GraduationCap",
-    description: "Atur kuliah, tugas, dan jadwal kerja paruh waktu",
-    benefit: "Selesaikan proyek tepat waktu dengan planning yang baik",
-  },
-  {
-    id: "teacher",
-    name: "Guru",
-    icon: "Presentation",
-    description: "Kelola jadwal mengajar dan rencana pembelajaran",
-    benefit: "Persiapan mengajar menjadi lebih terstruktur",
-  },
-  {
-    id: "parent",
-    name: "Orang Tua",
-    icon: "Users",
-    description: "Pantau jadwal anak dan aktivitas keluarga",
-    benefit: "Koordinasi keluarga lebih mudah dan terorganisir",
-  },
-  {
-    id: "employee",
-    name: "Karyawan",
-    icon: "Briefcase",
-    description: "Kelola jadwal kerja, meeting, dan deadline proyek",
-    benefit: "Tingkatkan produktivitas dan jangan lewatkan meeting",
-  },
-  {
-    id: "freelancer",
-    name: "Freelancer",
-    icon: "Laptop",
-    description: "Atur klien, proyek, dan deadline multiple",
-    benefit: "Kelola banyak proyek tanpa stress",
-  },
-];
+export interface DaySlot {
+  time: string
+  title: string
+  body: string
+  screen: string
+  alt: string
+}
 
-export const features: Feature[] = [
-  {
-    id: "smart-dashboard",
-    icon: "LayoutGrid",
-    title: "Dashboard Cerdas",
-    description: "Lihat semua jadwal dan tugas dalam satu tempat",
-    category: "Dashboard",
-  },
-  {
-    id: "calendar-view",
-    icon: "Calendar",
-    title: "Kalender Interaktif",
-    description: "Navigasi jadwal dengan tampilan kalender yang intuitif",
-    category: "Kalender",
-  },
-  {
-    id: "schedule",
-    icon: "Clock",
-    title: "Penjadwalan Fleksibel",
-    description: "Buat jadwal yang dapat disesuaikan dengan kebutuhan",
-    category: "Jadwal",
-  },
-  {
-    id: "tasks",
-    icon: "CheckSquare",
-    title: "Manajemen Tugas",
-    description: "Lacak dan kelola semua tugas dengan prioritas",
-    category: "Tugas",
-  },
-  {
-    id: "todo-list",
-    icon: "ListTodo",
-    title: "To-Do List",
-    description: "Buat to-do list harian untuk produktivitas maksimal",
-    category: "To-Do",
-  },
-  {
-    id: "goals",
-    icon: "Target",
-    title: "Manajemen Target",
-    description: "Tetapkan dan pantau target jangka pendek dan panjang",
-    category: "Target",
-  },
-  {
-    id: "focus-mode",
-    icon: "Zap",
-    title: "Mode Fokus",
-    description: "Tingkatkan konsentrasi dengan pengaturan fokus yang didedikasikan",
-    category: "Fokus",
-  },
-  {
-    id: "reminders",
-    icon: "Bell",
-    title: "Notifikasi Pintar",
-    description: "Dapatkan pengingat tepat waktu untuk setiap jadwal",
-    category: "Notifikasi",
-  },
-  {
-    id: "categories",
-    icon: "Tags",
-    title: "Kategorisasi",
-    description: "Organisir jadwal dengan kategori dan label custom",
-    category: "Organisasi",
-  },
-  {
-    id: "sync",
-    icon: "RefreshCw",
-    title: "Sinkronisasi Perangkat",
-    description: "Akses jadwal dari berbagai perangkat dengan sinkronisasi real-time",
-    category: "Sinkronisasi",
-  },
-  {
-    id: "search",
-    icon: "Search",
-    title: "Pencarian Cepat",
-    description: "Temukan jadwal dan tugas dengan pencarian yang powerful",
-    category: "Pencarian",
-  },
-  {
-    id: "offline",
-    icon: "Wifi",
-    title: "Mode Offline",
-    description: "Akses jadwal bahkan tanpa koneksi internet",
-    category: "Fitur",
-  },
-  {
-    id: "export",
-    icon: "Download",
-    title: "Export Jadwal",
-    description: "Ekspor jadwal ke format ICS atau PDF",
-    category: "Export",
-  },
-  {
-    id: "themes",
-    icon: "Palette",
-    title: "Tema Kustom",
-    description: "Pilih dari berbagai tema warna yang indah",
-    category: "Personalisasi",
-  },
-  {
-    id: "widgets",
-    icon: "Square",
-    title: "Widget Homescreen",
-    description: "Tambahkan widget di homescreen untuk akses cepat",
-    category: "Widget",
-  },
-  {
-    id: "statistics",
-    icon: "PieChart",
-    title: "Analitik Produktivitas",
-    description: "Lihat statistik dan progress aktivitas Anda",
-    category: "Analitik",
-  },
-  {
-    id: "repeat",
-    icon: "RotateCcw",
-    title: "Jadwal Berulang",
-    description: "Buat jadwal yang berulang otomatis setiap hari/minggu/bulan",
-    category: "Jadwal",
-  },
-  {
-    id: "color-coded",
-    icon: "Highlighter",
-    title: "Kode Warna",
-    description: "Beda-bedakan jadwal dengan sistem warna yang jelas",
-    category: "Visualisasi",
-  },
-  {
-    id: "duration",
-    icon: "Timer",
-    title: "Durasi Aktivitas",
-    description: "Atur durasi untuk setiap jadwal dan aktivitas",
-    category: "Jadwal",
-  },
-  {
-    id: "location",
-    icon: "MapPin",
-    title: "Lokasi & Alamat",
-    description: "Simpan lokasi untuk setiap jadwal atau meeting",
-    category: "Detail",
-  },
-];
+export const daySlots: Record<'siswa' | 'mahasiswa', DaySlot[]> = {
+  siswa: [
+    { time: '06.30', title: 'Cek pelajaran hari ini', body: 'Jadwal seminggu tampil per hari, lengkap dengan guru dan ruang kelas.', screen: 'siswa-jadwal-weekly', alt: 'Layar jadwal mingguan siswa' },
+    { time: '09.20', title: 'Tahu kelas yang sedang berjalan', body: 'Beranda menunjukkan pelajaran saat ini, sisa waktunya, dan deadline yang mendekat.', screen: 'siswa-beranda', alt: 'Layar beranda siswa dengan pelajaran yang sedang berlangsung' },
+    { time: '10.15', title: 'Catat kehadiran', body: 'Pilih hadir, izin, sakit, atau alpa. Mapel dengan kehadiran di bawah 75% diberi tanda.', screen: 'siswa-attendance', alt: 'Layar presensi dan rekap kehadiran siswa' },
+    { time: '12.00', title: 'Simpan tugas baru', body: 'Tulis tugas beserta deadline, foto, dan link. Atur pengingat sebelum waktunya habis.', screen: 'siswa-tasks', alt: 'Layar daftar tugas siswa' },
+    { time: '19.30', title: 'Belajar dengan timer fokus', body: 'Pilih 15, 25, atau 50 menit. Timer tetap berjalan walau aplikasi ditutup.', screen: 'siswa-fokus', alt: 'Layar timer fokus' },
+    { time: '21.00', title: 'Lihat apa yang menunggu', body: 'Kalender menggabungkan jadwal, ujian, tugas, target, dan to-do di satu tempat.', screen: 'siswa-kalender', alt: 'Layar kalender dengan agenda harian' },
+  ],
+  mahasiswa: [
+    { time: '07.30', title: 'Cek kuliah hari ini', body: 'Setiap matkul mencatat kode, SKS, dosen, dan ruang.', screen: 'mhs-jadwal-weekly', alt: 'Layar jadwal kuliah mingguan' },
+    { time: '09.20', title: 'Tahu kuliah yang sedang berjalan', body: 'Beranda menunjukkan sisa waktu kuliah dan tugas yang deadline-nya sudah dekat.', screen: 'mhs-beranda', alt: 'Layar beranda mahasiswa' },
+    { time: '10.30', title: 'Jaga batas kehadiran', body: 'Rekap per matkul langsung terlihat, jadi kamu tahu matkul mana yang sudah di bawah 75%.', screen: 'mhs-attendance', alt: 'Layar presensi mahasiswa' },
+    { time: '13.00', title: 'Hitung mundur ujian', body: 'UTS, UAS, praktik, dan sidang tampil berurutan dengan sisa harinya.', screen: 'mhs-exams', alt: 'Layar daftar ujian mahasiswa' },
+    { time: '16.00', title: 'Lanjutkan skripsi', body: 'Centang tahapan sampai sidang, lalu catat arahan dosen pembimbing.', screen: 'mhs-thesis', alt: 'Layar pemantau skripsi' },
+    { time: '20.00', title: 'Hitung IPK', body: 'IPS dan IPK dihitung otomatis. Masukkan target untuk tahu rata-rata yang masih dibutuhkan.', screen: 'mhs-grades', alt: 'Layar nilai dan simulasi target IPK' },
+  ],
+}
 
-export const screenshots: Screenshot[] = [
-  {
-    id: "home-screen",
-    title: "Beranda",
-    description: "Dashboard utama menampilkan semua aktivitas hari ini",
-    image: "/images/screenshot-1.png",
-    thumbnail: "/images/screenshot-1-thumb.png",
-  },
-  {
-    id: "calendar-view",
-    title: "Kalender",
-    description: "Tampilan kalender bulanan dengan semua jadwal",
-    image: "/images/screenshot-2.png",
-    thumbnail: "/images/screenshot-2-thumb.png",
-  },
-  {
-    id: "schedule-detail",
-    title: "Detail Jadwal",
-    description: "Lihat detail lengkap setiap jadwal dan tugas",
-    image: "/images/screenshot-3.png",
-    thumbnail: "/images/screenshot-3-thumb.png",
-  },
-  {
-    id: "add-schedule",
-    title: "Tambah Jadwal",
-    description: "Interface mudah untuk membuat jadwal baru",
-    image: "/images/screenshot-4.png",
-    thumbnail: "/images/screenshot-4-thumb.png",
-  },
-  {
-    id: "tasks-list",
-    title: "Daftar Tugas",
-    description: "Kelola semua tugas dengan status dan prioritas",
-    image: "/images/screenshot-5.png",
-    thumbnail: "/images/screenshot-5-thumb.png",
-  },
-  {
-    id: "statistics",
-    title: "Statistik",
-    description: "Lihat analitik produktivitas dan progress Anda",
-    image: "/images/screenshot-6.png",
-    thumbnail: "/images/screenshot-6-thumb.png",
-  },
-];
+export interface FeatureGroup {
+  id: string
+  title: string
+  intro: string
+  items: { name: string; text: string }[]
+  screens: { src: string; caption: string }[]
+}
 
-export const testimonials: Testimonial[] = [
+export const featureGroups: FeatureGroup[] = [
   {
-    id: "student-1",
-    name: "Rani",
-    role: "Mahasiswa Teknik",
-    avatar: "/images/avatar-1.jpg",
-    quote:
-      "Jadwal Pintarku membantu saya mengelola kuliah, tugas, dan kerja paruh waktu. Sekarang saya tidak pernah lupa deadline lagi!",
-    rating: 5,
-    company: "ITB",
-  },
-  {
-    id: "teacher-1",
-    name: "Pak Joko",
-    role: "Guru SMA",
-    avatar: "/images/avatar-2.jpg",
-    quote:
-      "Sebagai guru, saya punya banyak tanggung jawab. App ini membuat saya lebih terorganisir dalam merencanakan pelajaran dan mengevaluasi siswa.",
-    rating: 5,
-    company: "SMA Negeri 1",
-  },
-  {
-    id: "employee-1",
-    name: "Budi",
-    role: "Project Manager",
-    avatar: "/images/avatar-3.jpg",
-    quote:
-      "Tingkat produktivitas tim saya meningkat 40% sejak menggunakan Jadwal Pintarku. Semua deadline terpenuhi dengan baik.",
-    rating: 5,
-    company: "Tech Startup",
-  },
-  {
-    id: "parent-1",
-    name: "Ibu Siti",
-    role: "Ibu Rumah Tangga",
-    avatar: "/images/avatar-4.jpg",
-    quote:
-      "Memantau jadwal anak-anak dan aktivitas keluarga jadi mudah. Koordinasi keluarga lebih terstruktur dan tidak ada yang terlewat.",
-    rating: 5,
-    company: "Keluarga",
-  },
-];
-
-export const faqItems: FAQItem[] = [
-  {
-    id: "faq-1",
-    question: "Apa itu Jadwal Pintarku?",
-    answer:
-      "Jadwal Pintarku adalah aplikasi penjadwalan pintar yang membantu Anda mengelola jadwal, tugas, dan aktivitas sehari-hari dengan cara yang lebih terstruktur dan produktif.",
-    category: "General",
-  },
-  {
-    id: "faq-2",
-    question: "Berapa biaya aplikasi ini?",
-    answer:
-      "Jadwal Pintarku sepenuhnya gratis untuk diunduh dan digunakan. Tidak ada biaya tersembunyi atau fitur premium yang berbayar.",
-    category: "General",
-  },
-  {
-    id: "faq-3",
-    question: "Di mana saya bisa mengunduh aplikasi?",
-    answer:
-      "Aplikasi tersedia di Google Play Store. Cari 'Jadwal Pintarku' dan tekan tombol Install untuk mengunduh.",
-    category: "Download",
-  },
-  {
-    id: "faq-4",
-    question: "Apakah ada versi iOS?",
-    answer:
-      "Saat ini aplikasi hanya tersedia untuk Android. Kami sedang mengembangkan versi iOS dan akan segera diluncurkan.",
-    category: "Download",
-  },
-  {
-    id: "faq-5",
-    question: "Bagaimana cara membuat jadwal baru?",
-    answer:
-      "Buka aplikasi, klik tombol 'Tambah Jadwal' atau '+', isi detail jadwal (judul, waktu, kategori), dan simpan. Jadwal akan muncul di dashboard dan kalender.",
-    category: "Technical",
-  },
-  {
-    id: "faq-6",
-    question: "Bisakah saya menyinkronkan data di berbagai perangkat?",
-    answer:
-      "Ya, jika Anda login dengan akun, data akan tersinkronkan secara otomatis di semua perangkat Android yang Anda gunakan.",
-    category: "Technical",
-  },
-  {
-    id: "faq-7",
-    question: "Apakah aplikasi bisa digunakan offline?",
-    answer:
-      "Ya, Anda dapat menggunakan aplikasi secara offline. Data akan tersinkronkan ketika internet tersedia kembali.",
-    category: "Technical",
-  },
-  {
-    id: "faq-8",
-    question: "Bagaimana cara mendapatkan notifikasi pengingat?",
-    answer:
-      "Saat membuat jadwal, aktifkan notifikasi dan pilih waktu pengingat (15 menit sebelumnya, 1 jam, atau custom). Anda akan menerima notifikasi pada waktu yang ditentukan.",
-    category: "Technical",
-  },
-  {
-    id: "faq-9",
-    question: "Apakah data saya aman?",
-    answer:
-      "Ya, data Anda disimpan dengan enkripsi dan kami tidak pernah membagikan data pribadi Anda kepada pihak ketiga tanpa izin.",
-    category: "Data",
-  },
-  {
-    id: "faq-10",
-    question: "Bagaimana cara menghapus data saya?",
-    answer:
-      "Anda dapat menghapus data Anda kapan saja melalui pengaturan aplikasi atau menghubungi cs.hinaitech@gmail.com. Lihat halaman Penghapusan Data untuk detail lebih lanjut.",
-    category: "Data",
-  },
-];
-
-export const timelineSteps: TimelineStep[] = [
-  {
-    id: "step-1",
-    step: 1,
-    title: "Unduh & Install",
-    description: "Buka Google Play Store dan cari 'Jadwal Pintarku', lalu install",
-    icon: "Download",
-  },
-  {
-    id: "step-2",
-    step: 2,
-    title: "Buat Akun",
-    description:
-      "Daftar dengan email atau login dengan akun existing yang Anda miliki",
-    icon: "User",
-  },
-  {
-    id: "step-3",
-    step: 3,
-    title: "Buat Jadwal Pertama",
-    description: "Mulai dengan membuat jadwal untuk aktivitas Anda",
-    icon: "Plus",
-  },
-  {
-    id: "step-4",
-    step: 4,
-    title: "Atur Notifikasi",
-    description: "Aktifkan notifikasi untuk tidak ketinggalan jadwal penting",
-    icon: "Bell",
-  },
-  {
-    id: "step-5",
-    step: 5,
-    title: "Kelola Tugas Harian",
-    description: "Mulai melacak tugas dan mark as done saat selesai",
-    icon: "CheckCircle",
-  },
-  {
-    id: "step-6",
-    step: 6,
-    title: "Tingkatkan Produktivitas",
-    description: "Lihat statistik dan terus tingkatkan efisiensi Anda",
-    icon: "TrendingUp",
-  },
-];
-
-export const whyChooseItems = [
-  "Desain yang intuitif dan mudah digunakan",
-  "Fitur lengkap untuk semua kebutuhan penjadwalan",
-  "Sinkronisasi real-time di semua perangkat",
-  "Notifikasi pintar yang tidak mengganggu",
-  "Mode offline untuk akses tanpa internet",
-  "Kategorisasi dan label custom yang fleksibel",
-  "Widget untuk quick access di homescreen",
-  "Analitik produktivitas untuk self-improvement",
-  "Keamanan data dengan enkripsi end-to-end",
-  "Dukungan pelanggan yang responsif 24/7",
-];
-
-export const changelogEntries: ChangelogEntry[] = [
-  {
-    version: "1.5.0",
-    date: "2024-06-15",
-    type: "minor",
-    changes: [
-      "Tambah fitur widget homescreen",
-      "Perbaikan UI untuk dark mode",
-      "Optimasi performa aplikasi",
+    id: 'jadwal',
+    title: 'Jadwal dan kalender',
+    intro: 'Satu jadwal, dilihat dengan cara yang paling cocok untukmu.',
+    items: [
+      { name: 'Empat tampilan jadwal', text: 'Daftar, linimasa, kisi, dan mingguan.' },
+      { name: 'Peringatan bentrok', text: 'Aplikasi memberi tahu bila dua jadwal bertabrakan.' },
+      { name: 'Pengingat kelas', text: 'Dari 5 menit sampai 1 jam sebelum mulai.' },
+      { name: 'Impor Excel dan CSV', text: 'Masukkan satu semester sekaligus. Contoh filenya bisa diunduh di aplikasi.' },
+      { name: 'Ekspor PDF dan gambar', text: 'Cetak jadwal atau kirim ke grup kelas.' },
+    ],
+    screens: [
+      { src: 'siswa-jadwal-timeline', caption: 'Linimasa' },
+      { src: 'siswa-jadwal-weekly', caption: 'Mingguan' },
+      { src: 'siswa-kalender', caption: 'Kalender' },
     ],
   },
   {
-    version: "1.4.2",
-    date: "2024-05-20",
-    type: "patch",
-    changes: [
-      "Perbaiki bug sinkronisasi data",
-      "Improvement notifikasi reminder",
+    id: 'belajar',
+    title: 'Tugas dan belajar',
+    intro: 'Dari dicatat sampai selesai.',
+    items: [
+      { name: 'Tugas', text: 'Deadline, foto soal, link, dan pengingat.' },
+      { name: 'Ujian', text: 'Hitung mundur dengan pengingat H-1, H-3, atau H-7.' },
+      { name: 'Timer fokus', text: 'Sesi 15, 25, atau 50 menit dengan waktu istirahat.' },
+      { name: 'Target belajar', text: 'Pantau kemajuan setiap target yang kamu buat.' },
+      { name: 'To-do harian', text: 'Daftar kecil untuk urusan hari ini.' },
+      { name: 'Bank materi', text: 'Simpan catatan, foto, dan link per mapel.' },
+    ],
+    screens: [
+      { src: 'siswa-tasks', caption: 'Tugas' },
+      { src: 'siswa-exams', caption: 'Ujian' },
+      { src: 'siswa-fokus', caption: 'Timer fokus' },
+      { src: 'siswa-goals', caption: 'Target' },
+      { src: 'siswa-todo', caption: 'To-do' },
     ],
   },
   {
-    version: "1.4.0",
-    date: "2024-05-01",
-    type: "minor",
-    changes: [
-      "Tambah mode fokus baru",
-      "Export jadwal ke format PDF",
-      "Peningkatan UI/UX dashboard",
+    id: 'kuliah',
+    title: 'Khusus mahasiswa',
+    intro: 'Pilih mode Mahasiswa dan istilahnya ikut berubah: matkul, dosen, SKS.',
+    items: [
+      { name: 'Nilai dan IPK', text: 'IPS per semester, IPK, dan simulasi target.' },
+      { name: 'Skripsi atau tugas akhir', text: 'Tahapan, target sidang, dan catatan bimbingan.' },
+      { name: 'Kode matkul dan SKS', text: 'Tersimpan bersama jadwal kuliahmu.' },
+    ],
+    screens: [
+      { src: 'mhs-grades', caption: 'Nilai dan IPK' },
+      { src: 'mhs-thesis', caption: 'Skripsi' },
+      { src: 'mhs-subjects', caption: 'Daftar matkul' },
     ],
   },
-];
+  {
+    id: 'pantau',
+    title: 'Pantau kemajuan',
+    intro: 'Lihat perkembanganmu dari minggu ke minggu.',
+    items: [
+      { name: 'Presensi', text: 'Rekap kehadiran per mapel dengan tanda di bawah 75%.' },
+      { name: 'Nilai', text: 'Rata-rata nilai per semester untuk siswa.' },
+      { name: 'Statistik', text: 'Ringkasan jadwal, fokus, dan hari beruntun.' },
+      { name: 'Poin dan reward', text: 'Kumpulkan poin, lalu tukar dengan hadiah buatan sendiri.' },
+      { name: 'Ibadah dan piket', text: 'Catatan salat lima waktu dan jadwal piket kelas.' },
+    ],
+    screens: [
+      { src: 'siswa-attendance', caption: 'Presensi' },
+      { src: 'siswa-grades', caption: 'Nilai' },
+      { src: 'siswa-statistik', caption: 'Statistik' },
+    ],
+  },
+  {
+    id: 'data',
+    title: 'Datamu, di HP-mu',
+    intro: 'Tidak perlu akun untuk memakai semua fitur di atas.',
+    items: [
+      { name: 'Tanpa internet', text: 'Data tersimpan di perangkat dan bisa dibuka kapan saja.' },
+      { name: 'Backup satu file', text: 'Berisi semua data dan foto. Pulihkan di HP baru.' },
+      { name: 'Cadangan cloud opsional', text: 'Hanya aktif bila kamu login.' },
+      { name: 'Mode gelap', text: 'Lebih nyaman untuk belajar malam.' },
+      { name: 'Dua bahasa', text: 'Indonesia dan Inggris.' },
+    ],
+    screens: [
+      { src: 'siswa-gelap', caption: 'Mode gelap' },
+      { src: 'siswa-beranda2', caption: 'Semua menu' },
+    ],
+  },
+]
+
+export const steps = [
+  { title: 'Pasang dari Google Play', text: 'Gratis, untuk HP Android.' },
+  { title: 'Pilih siswa atau mahasiswa', text: 'Istilah dan menunya menyesuaikan. Bisa diganti kapan saja.' },
+  { title: 'Isi jadwal pertamamu', text: 'Ketik satu per satu atau impor dari Excel, lalu nyalakan pengingat.' },
+]
+
+export interface FaqItem {
+  q: string
+  a: string
+  group: 'Umum' | 'Jadwal dan pengingat' | 'Data dan akun'
+  home?: boolean
+}
+
+export const faqs: FaqItem[] = [
+  { group: 'Umum', home: true, q: 'Apakah aplikasinya gratis?', a: 'Ya, semua fitur gratis. Aplikasi menampilkan iklan dari Google AdMob untuk membiayai pengembangannya.' },
+  { group: 'Umum', home: true, q: 'Apakah harus membuat akun?', a: 'Tidak. Login hanya diperlukan bila kamu ingin menyimpan cadangan di cloud.' },
+  { group: 'Umum', home: true, q: 'Apakah ada versi iPhone?', a: 'Belum. Saat ini Jadwal Pintarku tersedia untuk Android melalui Google Play.' },
+  { group: 'Umum', q: 'Bagaimana cara mengganti mode siswa dan mahasiswa?', a: 'Buka tab Profil, lalu pilih Siswa atau Mahasiswa. Data kamu tidak hilang saat berganti mode.' },
+  { group: 'Umum', q: 'Bagaimana cara mengganti bahasa atau tema?', a: 'Buka Pengaturan. Pilihan tema dan bahasa ada di bagian paling atas.' },
+  { group: 'Jadwal dan pengingat', home: true, q: 'Bisakah jadwal diisi sekaligus dari Excel?', a: 'Bisa. Buka menu Impor di Beranda, unduh contoh filenya, isi, lalu pilih file tersebut. Format yang didukung adalah Excel dan CSV.' },
+  { group: 'Jadwal dan pengingat', q: 'Kenapa pengingat tidak berbunyi?', a: 'Pastikan pengingat pada jadwal sudah dipilih. Lalu buka Pengaturan dan ketuk Aktifkan pengingat untuk memberi izin notifikasi. Di beberapa HP, matikan juga pembatasan baterai untuk Jadwal Pintarku.' },
+  { group: 'Jadwal dan pengingat', q: 'Bagaimana cara membagikan jadwal?', a: 'Buka tab Jadwal, ketuk tombol bagikan, lalu pilih formatnya.' },
+  { group: 'Data dan akun', home: true, q: 'Di mana data saya disimpan?', a: 'Di HP kamu. Data baru dikirim ke cloud bila kamu login dan memakai fitur cadangan. Foto tidak ikut dikirim ke cloud.' },
+  { group: 'Data dan akun', home: true, q: 'Bagaimana cara pindah ke HP baru?', a: 'Di HP lama, ketuk ikon awan di Beranda, pilih Backup Lokal, dan simpan filenya. Di HP baru, buka menu yang sama, pilih Restore Lokal, lalu pilih file tersebut.' },
+  { group: 'Data dan akun', q: 'Apakah data hilang kalau aplikasi dihapus?', a: 'Ya, data di HP ikut terhapus. Buat backup terlebih dahulu.' },
+  { group: 'Data dan akun', q: 'Bagaimana cara menghapus data?', a: 'Buka Pengaturan lalu pilih Hapus - Semua. Untuk akun dan cadangan cloud, ikuti langkah di halaman Hapus akun dan data.' },
+]
+
+export const changelog = [
+  {
+    version: '1.1.0',
+    date: 'Desember 2026',
+    groups: [
+      {
+        title: 'Baru',
+        items: [
+          'Mode Mahasiswa dengan istilah matkul, dosen, dan SKS.',
+          'Nilai dan IPK, termasuk simulasi target IPK.',
+          'Pemantau skripsi atau tugas akhir dengan catatan bimbingan.',
+          'Presensi per mapel atau matkul.',
+          'Jadwal ujian dengan hitung mundur dan pengingat.',
+          'Rangkuman data per mapel atau matkul.',
+          'Peringatan saat dua jadwal bentrok.',
+        ],
+      },
+      {
+        title: 'Lebih baik',
+        items: [
+          'Kalender menampilkan tugas, ujian, target, dan to-do.',
+          'Timer fokus tetap berjalan saat aplikasi ditutup.',
+          'Backup berisi semua data dan foto.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: 'Rilis pertama',
+    groups: [{ title: 'Isi', items: ['Jadwal, tugas, to-do, target, timer fokus, bank materi, piket, ibadah, dan reward.'] }],
+  },
+]
